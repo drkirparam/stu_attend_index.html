@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header, nav, section { padding: 10px; }
+    header { background-color: #444; color: white; text-align: center; }
+    nav { background-color: #f4f4f4; display: flex; justify-content: space-around; flex-wrap: wrap; }
+    nav button { padding: 10px; cursor: pointer; }
+    section { display: none; padding: 20px; }
+    .active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+    textarea, input, select { width: 100%; padding: 6px; margin-bottom: 10px; }
+    .justified td { text-align: justify; }
+    .save-btn { background-color: #4CAF50; color: white; padding: 10px; border: none; cursor: pointer; }
+    .dropdown { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Portal</h1>
+  </header>
+
+  <nav>
+    <button onclick="showSection('info')">Student Information</button>
+    <button onclick="showSection('attendance')">Attendance</button>
+    <button onclick="showSection('assignment')">Assignments</button>
+    <button onclick="showSection('syllabus')">Syllabus</button>
+  </nav>
+
+  <section id="info" class="active">
+    <h2>Student Information</h2>
+    <div class="dropdown">
+      <label>Class:</label>
+      <select id="class">
+        <option>BSc Life Science</option>
+        <option>BSc Biotechnology</option>
+        <option>BSc Medical</option>
+        <option>BSc Agriculture</option>
+        <option>MSc Botany</option>
+        <option>MSc Biotechnology</option>
+      </select>
+      <label>Semester:</label>
+      <select id="semester">
+        <option>Sem 1</option>
+        <option>Sem 2</option>
+        <option>Sem 3</option>
+        <option>Sem 4</option>
+        <option>Sem 5</option>
+        <option>Sem 6</option>
+      </select>
+    </div>
+    <table class="justified">
+      <tr><th>Name</th><td><input type="text" id="name"></td></tr>
+      <tr><th>Father's Name</th><td><input type="text" id="fatherName"></td></tr>
+      <tr><th>Mother's Name</th><td><input type="text" id="motherName"></td></tr>
+      <tr><th>Gender</th>
+        <td>
+          <select id="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <th>Category</th>
+        <td>
+          <select id="category">
+            <option>General</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>OBC</option>
+            <option>EWS</option>
+          </select>
+        </td>
+      </tr>
+      <tr><th>Blood Group</th><td><input type="text" id="bloodGroup" placeholder="e.g., B+, O-"></td></tr>
+      <tr><th>Nationality</th><td><input type="text" id="nationality" value="Indian"></td></tr>
+      <tr><th>Aadhaar Number</th><td><input type="text" id="aadhaar"></td></tr>
+      <tr><th>DOB</th><td><input type="date" id="dob"></td></tr>
+      <tr><th>Mobile Number</th><td><input type="text" id="mobile"></td></tr>
+      <tr><th>Father's Contact</th><td><input type="text" id="fatherContact"></td></tr>
+      <tr><th>Father's Occupation</th><td><input type="text" id="fatherOccupation"></td></tr>
+      <tr><th>Email ID</th><td><input type="email" id="email"></td></tr>
+      <tr><th>Roll Number</th><td><input type="text" id="roll"></td></tr>
+      <tr><th>Permanent Address</th><td><textarea id="permanentAddress" rows="2"></textarea></td></tr>
+      <tr><th>Correspondence Address</th><td><textarea id="correspondenceAddress" rows="2"></textarea></td></tr>
+    </table>
+    <button class="save-btn" onclick="saveInfo()">Save Record</button>
+  </section>
+
+  <section id="attendance">
+    <h2>Attendance</h2>
+    <div class="dropdown">
+      <label>Class:</label>
+      <select id="attendanceClass">
+        <option>BSc Life Science</option>
+        <option>BSc Biotechnology</option>
+        <option>BSc Medical</option>
+        <option>BSc Agriculture</option>
+        <option>MSc Botany</option>
+        <option>MSc Biotechnology</option>
+      </select>
+      <label>Semester:</label>
+      <select id="attendanceSemester">
+        <option>Sem 1</option>
+        <option>Sem 2</option>
+        <option>Sem 3</option>
+        <option>Sem 4</option>
+        <option>Sem 5</option>
+        <option>Sem 6</option>
+      </select>
+      <label>Year:</label>
+      <input type="number" id="attendanceYear" placeholder="2025">
+      <label>Month:</label>
+      <select id="attendanceMonth">
+        <option>January</option>
+        <option>February</option>
+        <option>March</option>
+        <option>April</option>
+        <option>May</option>
+        <option>June</option>
+        <option>July</option>
+        <option>August</option>
+        <option>September</option>
+        <option>October</option>
+        <option>November</option>
+        <option>December</option>
+      </select>
+      <label>Add Class:</label>
+      <input type="text" id="newClass" placeholder="Enter new class name">
+      <button class="save-btn" onclick="addClass()">Add Class</button>
+    </div>
+
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Paper 1</th>
+        <th>Paper 2</th>
+        <th>Paper 3</th>
+        <th>Paper 4</th>
+        <th>Paper 5</th>
+        <th>Action</th>
+      </tr>
+      <!-- Loop for days 1 to 31 -->
+      <script>
+        for (let i = 1; i <= 31; i++) {
+          document.write(`
+            <tr>
+              <td>${i}</td>
+              <td><input type="checkbox" id="p1_${i}"></td>
+              <td><input type="checkbox" id="p2_${i}"></td>
+              <td><input type="checkbox" id="p3_${i}"></td>
+              <td><input type="checkbox" id="p4_${i}"></td>
+              <td><input type="checkbox" id="p5_${i}"></td>
+              <td><button onclick="markAttendance(${i})">Mark</button></td>
+            </tr>
+          `);
+        }
+      </script>
+    </table>
+
+    <button class="save-btn" onclick="saveAttendance()">Save All Records</button>
+  </section>
+
+  <section id="assignment">
+    <h2>Assignments</h2>
+    <table>
+      <tr><th>Unit</th><th>Upload PDF</th><th>Grade</th></tr>
+      <tr><td>Unit 1</td><td><input type="file"></td><td><select><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D+</option><option>D</option><option>E+</option><option>E</option></select></td></tr>
+      <tr><td>Unit 2</td><td><input type="file"></td><td><select><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D+</option><option>D</option><option>E+</option><option>E</option></select></td></tr>
+      <tr><td>Unit 3</td><td><input type="file"></td><td><select><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D+</option><option>D</option><option>E+</option><option>E</option></select></td></tr>
+      <tr><td>Unit 4</td><td><input type="file"></td><td><select><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D+</option><option>D</option><option>E+</option><option>E</option></select></td></tr>
+    </table>
+    <button class="save-btn" onclick="saveAssignment()">Save Record</button>
+  </section>
+
+  <section id="syllabus">
+    <h2>Syllabus and Notes</h2>
+    <table>
+      <tr><th>Unit</th><th>Upload Notes</th></tr>
+      <tr><td>Unit 1</td><td><input type="file"></td></tr>
+      <tr><td>Unit 2</td><td><input type="file"></td></tr>
+      <tr><td>Unit 3</td><td><input type="file"></td></tr>
+      <tr><td>Unit 4</td><td><input type="file"></td></tr>
+    </table>
+    <button class="save-btn" onclick="saveSyllabus()">Save Record</button>
+  </section>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function saveInfo() {
+      alert('Student Information saved.');
+    }
+
+    function saveAttendance() {
+      alert('Attendance saved.');
+    }
+
+    function saveAssignment() {
+      alert('Assignments saved.');
+    }
+
+    function saveSyllabus() {
+      alert('Syllabus and notes saved.');
+    }
+
+    function addClass() {
+      const newClass = document.getElementById("newClass").value;
+      if (newClass.trim()) {
+        const select = document.getElementById("attendanceClass");
+        const option = document.createElement("option");
+        option.text = newClass;
+        select.add(option);
+        alert("New class added.");
+        document.getElementById("newClass").value = '';
+      } else {
+        alert("Please enter a class name.");
+      }
+    }
+
+    function markAttendance(day) {
+      const status = [
+        document.getElementById(`p1_${day}`).checked,
+        document.getElementById(`p2_${day}`).checked,
+        document.getElementById(`p3_${day}`).checked,
+        document.getElementById(`p4_${day}`).checked,
+        document.getElementById(`p5_${day}`).checked
+      ];
+      alert(`Attendance for Day ${day}:\nPaper 1: ${status[0] ? 'Present' : 'Absent'}\nPaper 2: ${status[1] ? 'Present' : 'Absent'}\nPaper 3: ${status[2] ? 'Present' : 'Absent'}\nPaper 4: ${status[3] ? 'Present' : 'Absent'}\nPaper 5: ${status[4] ? 'Present' : 'Absent'}`);
+    }
+  </script>
+</body>
+</html>
